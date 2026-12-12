@@ -1,7 +1,6 @@
 # Reproduction Guide
 
-All commands are run from the artifact root. Paths are relative; the artifact
-requires no private infrastructure and no absolute paths.
+Run commands from the repository root. This guide covers the archived replay analysis and its documented outputs. See [the paper](https://arxiv.org/pdf/2608.14375) for the fresh-call confirmation results.
 
 ## 0. Environment
 
@@ -175,10 +174,7 @@ python analysis/replay/content_control_analyze.py --run_dir RUN
 `POOLS.jsonl`: one row per problem with `problem_id`, `problem`, `reference`,
 `hypotheses[5]`. `TARGETS.jsonl`: one `problem_id` + `hypothesis_index` per row.
 
-**Caveat, unresolved.** The paper's table describes six conditions and 880
-outcomes; this code implements five and consumes four effects (550). The
-plausible mapping is unproven, so do not report this as reproducing that table.
-See `docs/PAPER_REPRODUCTION_MAP.md`.
+The archived diagnostic uses six conditions and 880 valid events. The analysis expresses five differences from the full-message condition. The [reproduction map](docs/PAPER_REPRODUCTION_MAP.md) gives the mapping for neutral replacements and byte-identical repeats. Running the diagnostic on new pools requires fresh inference.
 
 ## 6. Full protocol on real benchmarks
 
@@ -195,4 +191,4 @@ Two analyses under `analysis/replay/` also belong here because they read raw
 per-benchmark shards this repository does not publish:
 `offline_routing_analysis.py` (the only generator for `tab:app_single_full_2x2`)
 and `trace_example_report.py` (whose outputs embed benchmark question text and
-are **not** redistributable). See the README's Level 4.
+are **not** redistributable). See [Data and Licensing](DATA.md) before acquiring benchmark inputs.

@@ -22,45 +22,11 @@ A status is about *this repository*, not about the paper's correctness. An
 published here -- several are appendix tables that `REPRODUCE.md` has always
 said are stated inline or need the raw release root.
 
-Three findings worth reading before you use this table:
+## Interpreting the measurements
 
-* **CORRECTED 2026-09-27: these are two different objects, and only one is missing.**
-  An earlier revision of this file said both `tab:compound_evaluator` and
-  `fig:verifier_agreement` rest on a 16,724-submission set that was never located.
-  That conflated them.
-  `tab:compound_evaluator` rests on a **150-triplet balanced audit**, which HAS
-  been located and verified: it carries three distinct evaluator judgment files
-  (gemma-3-27b-it, Llama-3.1-70B-Instruct, gpt-oss-120b) and its
-  `analysis_complete_case/summary.json` reports
-  `complete_triplets_all_evaluators: 140` with
-  `all_evaluator_exact_compound_agreement: 0.6714285714285714` -> the paper's
-  OSS row of N=140, three-way 67.1. Exact match; Gemma likewise at N=148 -> 77.7.
-  `fig:verifier_agreement` is the one that depends on the separate
-  **16,724-submission** replay, and that set remains **NOT LOCATED** on any
-  reachable filesystem. It cannot be reconstructed from the 150-triplet audit,
-  which is a different object at a different scale.
-  Note 16,724 = 4,181 x 4 is reachable coincidentally in more than one way, so a
-  matching row count is not evidence of provenance; the discriminating test is
-  whether three distinct evaluator ids are present.
-* **RESOLVED 2026-09-27: `tab:component_masking`'s condition naming.** The
-  earlier caveat here said the mapping was "plausible and unrecorded" and told
-  readers not to report the table as reproduced. It is now recorded. The source
-  run on Crux (`.../dhd_results/replay_stability/gemma/_priorityD_pilot_20260725/`)
-  declares six conditions in its own `design` block --
-  `full`, `removal`, `semantic_mask`, `answer_masked`, `reasoning_masked`,
-  `null_dup` -- with `valid_events: 880`. Cross-matching its `pilot_summary.json`
-  against the summary shipped here gives **18/18 exact rate matches across three
-  cohorts**, which fixes the two ambiguous names:
-  `semantic_mask` = neutral replacement, `null_dup` = byte-identical repeat.
-  The apparent "five conditions / 550" in this repository's code is because it
-  reports five *deltas against `full`*, and `full` and `null_dup` each run two
-  arms -- 22 cases x 5 repetitions x 8 condition/arm cells = 880. The paper's
-  arithmetic was correct throughout; only the name map was missing.
-* **`fig:main_trace_examples` cannot be regenerated at all** from anything here:
-  it quotes verbatim agent message text, which is not published, and the
-  shortlisting script's outputs embed benchmark question text this repository
-  deliberately excludes on licensing grounds.
-
+- `tab:compound_evaluator` uses a 150-triplet balanced audit. OSS has 140 complete triplets and 67.1% three-way agreement. Gemma has 148 and 77.7%. The separate agreement figure uses 16,724 saved submissions. Its aggregate figure inputs are released, but its raw three-evaluator submission records are unavailable.
+- `tab:component_masking` uses six conditions. `semantic_mask` denotes a neutral replacement, and `null_dup` denotes a byte-identical repeat. Full and repeat each have two arms. The 22 cases, five repetitions and eight condition/arm cells give 880 valid events. The code reports five contrasts against full messages.
+- `fig:main_trace_examples` quotes agent messages. The released repository excludes the text needed to regenerate that figure. The trace-shortlisting script can emit benchmark question text, subject to its source license.
 
 ## OFFLINE-DETERMINISTIC (12)
 
@@ -120,20 +86,9 @@ Three findings worth reading before you use this table:
 | table | `tab:app_protocol_cost` | Accuracy and inference effort on the 4181-problem Omni-MATH-2 OSS run | - | - | No generator identified. |
 | table | `tab:cross_fitted_placebos` | Sensitivity of cross-fitted gain to replicate and shuffled controls | - | - | value_aware_one_removal_per_fold.csv is a plausible source, but the placebo and shuffle arms are not in expected_signal_tables.json and the table is not in the manifest's tables list. Linkage UNPROVEN. |
 
-## How this was assigned
+## Coverage of the offline command
 
-Statuses come from a clean-room audit of the arXiv ancillary artifact and the
-authors' working tree, cross-checked against the paper source. Where a shipped
-file's *numbers* were reconciled against the paper's printed values, the row
-says so -- for example `tab:app_regret_sources` (246+91=337 problems,
-2.541+1.365=3.906 -> 3.91) and `tab:app_routing_bootstrap` (4.627 / 4.25 /
-5.004 -> 4.63 [4.25, 5.00]). Where the link is only plausible, the row says
-UNPROVEN rather than assuming.
-
-The `OFFLINE-DETERMINISTIC` rows are the ones CI runs on every push. Note the
-coverage limit described in `README.md`: the analysis gate checks the
-`In-pool LOO` rows and seven columns, not every row and column of the data it
-ships.
+The offline workflow recomputes the in-pool leave-one-out rows and seven input columns used by the signal tables. Other supplied data are checksum-verified. The [reproduction guide](../REPRODUCE.md) lists the exact checks.
 
 ## Note on MaScQA: 650 raw rows vs N = 649
 

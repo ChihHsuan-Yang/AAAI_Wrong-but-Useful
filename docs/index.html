@@ -350,7 +350,7 @@ footer{padding-block:34px 52px;color:var(--muted);font-size:.9rem}
 
 <header>
   <div class="wrap">
-    <div class="venue">arXiv:2608.14375 &nbsp;&middot;&nbsp; cs.AI &nbsp;&middot;&nbsp; preprint revised 31 October 2026</div>
+    <div class="venue">arXiv:2608.14375 &nbsp;&middot;&nbsp; cs.AI &nbsp;&middot;&nbsp; public preprint</div>
     <h1>Should multi-agent systems discard incorrect answers?</h1>
     <p class="sub">In controlled replays, some messages with a wrong answer helped another agent solve the problem.</p>
     <p><strong>Companion paper</strong> &middot; Wrong but Useful: Trajectory Value Beyond Answer Correctness in Multi-Agent Messages</p>
@@ -412,7 +412,7 @@ footer{padding-block:34px 52px;color:var(--muted);font-size:.9rem}
     <li><strong>Proposal correctness</strong> &mdash; is the message's own answer right?</li>
     <li><strong>Trajectory value</strong> &mdash; does making the whole message available help or harm the reasoning that follows?</li>
   </ul>
-  <p>These come apart in both directions. A message with a wrong answer may still help the receiver arrive at a correct solution. The original replay also records cases where a correct proposal accompanies a worse outcome. <strong>answer correctness is informative, but it does not determine trajectory value.</strong></p>
+  <p>These come apart in both directions. A message with a wrong answer may still help the receiver arrive at a correct solution. The archived replay also records cases where a correct proposal accompanies a worse outcome. <strong>answer correctness is informative, but it does not determine trajectory value.</strong></p>
 </section>
 
 <section id="abstract">
@@ -442,12 +442,12 @@ footer{padding-block:34px 52px;color:var(--muted);font-size:.9rem}
   <p>Gemma’s fresh-call retest repeated each selected message 20 times. The 34 confirmed candidates exceeded the conservative control estimate of 20.8 expected false confirmations. Removing SciBench from this test changed that conclusion.</p>
   <figure>
     <a href="assets/gemma-fresh-confirmation.png"><img src="assets/gemma-fresh-confirmation.png" alt="Gemma fresh retest of 73 selected wrong-answer messages. Thirty-four pass, above the expected false-confirmation bounds."></a>
-    <figcaption>Figure 1 of the revised paper. The investigators selected messages using earlier replays, so the fraction confirmed cannot estimate prevalence among all wrong answers. <a href="paper.pdf#page=4">Read the experiment and sensitivity analysis</a>.</figcaption>
+    <figcaption>Figure 1. The investigators selected messages using earlier replays, so the fraction confirmed cannot estimate prevalence among all wrong answers. <a href="paper.pdf#page=4">Read the experiment and sensitivity analysis</a>.</figcaption>
   </figure>
   <h3>How should I evaluate message filtering?</h3>
   <p>On held-out replays of the same problems, a Gemma rule using message-specific replay measurements beat the strongest tested correctness-only rule by 1.61 percentage points (95% interval 1.01–2.25, Table 6). Predicting which messages to keep on unseen problems remains open.</p>
-  <h3>Original archive results</h3>
-  <p>The following figure, tables and offline reproduction resources describe the <a href="https://arxiv.org/abs/2608.14375v1">original v1 study</a>. The public archive covers only part of the experiments in v2 (Appendix K).</p>
+  <h3>What happens when a message changes the final answer?</h3>
+  <p>Use the archived replay data for the figure and tables below. The fresh-call confirmation experiment uses additional data. See <a href="https://arxiv.org/pdf/2608.14375v2">Appendix K</a> for coverage.</p>
   <p>Across five mathematics and science benchmarks and two openly available model families &mdash; <code>gpt-oss-120b</code> (OSS) and <code>gemma-4-31B-it</code> (Gemma) &mdash; <strong>wrong-helpful messages appear in every benchmark&ndash;model combination.</strong></p>
 
   <h3>Among wrong-answer messages that flipped correctness, the helpful share varied</h3>
@@ -487,7 +487,7 @@ footer{padding-block:34px 52px;color:var(--muted);font-size:.9rem}
 </section>
 
 <section id="resources">
-  <h2><span class="kicker">Resources</span>Everything released, in one table</h2>
+  <h2><span class="kicker">Resources</span>Paper, code and data</h2>
   <p>Each row links directly to the artifact. The dataset is public but <strong>not unrestricted</strong> &mdash; see the terms column before you download.</p>
   <div class="tablewrap">
     <table>
@@ -498,7 +498,7 @@ footer{padding-block:34px 52px;color:var(--muted);font-size:.9rem}
       <tbody>
         <tr>
           <th scope="row">Paper</th>
-          <td>Revised preprint and appendix. The original v1 release also has an ancillary artifact.</td>
+          <td>Full paper, methods and appendix.</td>
           <td><span class="pill">arXiv</span></td>
           <td><a class="rlink" href="https://arxiv.org/abs/2608.14375">arXiv:2608.14375</a> &middot; <a class="rlink" href="https://arxiv.org/pdf/2608.14375">PDF</a></td>
         </tr>
@@ -586,9 +586,9 @@ python scripts/validate_inputs.py   # checksum-validate bundled data
 bash scripts/reproduce_analysis.sh  # regenerate figures and summary tables</code></pre>
   <p>No API key, endpoint, cluster account, or author filesystem is needed for this path. To run new model calls you supply your own endpoint through environment variables; a dry run prints the resolved per-role model identities before any request is made.</p>
   <div class="note">
-    <strong>What the offline check does and does not verify.</strong> The analysis gate recomputes the in-pool leave-one-out tables and a fixed set of summary fields. Rows and columns outside that scope are shipped and checksum-validated, but are not re-derived by the analysis step. The repository documents this explicitly rather than implying the gate validates everything.
+    <strong>What the offline check does and does not verify.</strong> The analysis gate recomputes the in-pool leave-one-out tables and a fixed set of summary fields. Rows and columns outside that scope are shipped and checksum-validated, but are not re-derived by the analysis step. See the reproduction map for individual inputs and outputs.
   </div>
-  <p>Full details, expected outputs, troubleshooting and a per-artifact reproduction map are in the <a href="https://github.com/ChihHsuan-Yang/AAAI_Wrong-but-Useful">repository README</a>, <code>docs/PAPER_REPRODUCTION_MAP.md</code> and <code>docs/MODEL_DEPENDENCIES.md</code>. The original v1 analysis is also mirrored under <a href="https://huggingface.co/datasets/AgentsSci/AAAI_Wrong-but-Useful/tree/main/paper_derived">paper_derived</a>.</p>
+  <p>Full details, expected outputs, troubleshooting and a per-artifact reproduction map are in the <a href="https://github.com/ChihHsuan-Yang/AAAI_Wrong-but-Useful">repository README</a>, <code>docs/PAPER_REPRODUCTION_MAP.md</code> and <code>docs/MODEL_DEPENDENCIES.md</code>. Find the archived figure inputs in <a href="https://huggingface.co/datasets/AgentsSci/AAAI_Wrong-but-Useful/tree/main/paper_derived">paper_derived</a>.</p>
 </section>
 
 <section id="data">
@@ -608,7 +608,7 @@ bash scripts/reproduce_analysis.sh  # regenerate figures and summary tables</cod
 </section>
 
 <section id="limits">
-  <h2><span class="kicker">Honest scope</span>Limitations</h2>
+  <h2><span class="kicker">Scope</span>Limitations</h2>
   <p>The estimates describe a particular experimental setup.</p>
   <ul class="tight">
     <li>Trajectory-value labels describe a message&ndash;pool&ndash;integrator context, not an intrinsic property of text; individual signs can change even with fixed problems and messages.</li>
@@ -656,7 +656,7 @@ bash scripts/reproduce_analysis.sh  # regenerate figures and summary tables</cod
       <a href="https://github.com/ChihHsuan-Yang/AAAI_Wrong-but-Useful">Code</a> &middot;
       <a href="https://huggingface.co/datasets/AgentsSci/AAAI_Wrong-but-Useful">Dataset</a>
     </p>
-    <p>Figures are reproduced from the paper. Code is released under the MIT License; see the repository for third-party notices. This site is an original page written for this project &mdash; it uses no external template, tracker, or analytics.</p>
+    <p>Figures are reproduced from the paper. Code is released under the MIT License; see the repository for third-party notices.</p>
   </div>
 </footer>
 </body>
