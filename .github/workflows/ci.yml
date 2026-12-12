@@ -144,9 +144,8 @@ jobs:
               "# planted anonymity: Copyright (c) 2026 " + "Anony" + "mous "
               + "Auth" + "ors",
           ])
-          # Plant INSIDE an allowlisted file: an allowlist keyed on a path alone
-          # would exempt the whole file, and this proves ours is not.
-          target = root / "release_notes" / "PROVENANCE.md"
+          # Exercise the scanner on an ordinary tracked document in the scratch copy.
+          target = root / "REPRODUCE.md"
           target.write_text(target.read_text() + "\n" + planted + "\n")
           PY
           set +e
@@ -165,7 +164,7 @@ jobs:
               exit 1
             }
           done
-          echo "CONTROL PASSED: all five classes detected inside an allowlisted file."
+          echo "CONTROL PASSED: all five classes detected in the scratch document."
 
       - name: Audit the repository
         run: python tools/portability_audit.py

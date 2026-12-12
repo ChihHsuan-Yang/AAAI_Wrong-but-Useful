@@ -387,9 +387,7 @@ footer{padding-block:34px 52px;color:var(--muted);font-size:.9rem}
     <li><a href="#abstract">Abstract</a></li>
     <li><a href="#protocol">DHD protocol</a></li>
     <li><a href="#findings">Findings</a></li>
-    <li><a href="#resources">Resources</a></li>
-    <li><a href="#reproduce">Reproduce</a></li>
-    <li><a href="#data">Data &amp; models</a></li>
+    <li><a href="#resources">Data and code</a></li>
     <li><a href="#limits">Limitations</a></li>
     <li><a href="#cite">Citation</a></li>
   </ul>
@@ -412,7 +410,7 @@ footer{padding-block:34px 52px;color:var(--muted);font-size:.9rem}
     <li><strong>Proposal correctness</strong> &mdash; is the message's own answer right?</li>
     <li><strong>Trajectory value</strong> &mdash; does making the whole message available help or harm the reasoning that follows?</li>
   </ul>
-  <p>These come apart in both directions. A message with a wrong answer may still help the receiver arrive at a correct solution. The archived replay also records cases where a correct proposal accompanies a worse outcome. <strong>answer correctness is informative, but it does not determine trajectory value.</strong></p>
+  <p>These come apart in both directions. A message with a wrong answer may still help the receiver arrive at a correct solution. The bundled replay data also include cases where a correct proposal accompanies a worse outcome. <strong>answer correctness is informative, but it does not determine trajectory value.</strong></p>
 </section>
 
 <section id="abstract">
@@ -433,7 +431,7 @@ footer{padding-block:34px 52px;color:var(--muted);font-size:.9rem}
     <img src="assets/fig_LOO_diagram_corrected.png" alt="Diagram of two replay mechanisms drawn from the same cached messages. In-pool leave-one-out replay hides one message at a time from the full five-message pool. Single-message replay compares an integrator given one message against an integrator given none.">
     <figcaption>Two replay mechanisms give complementary views of trajectory value from the same cached messages.</figcaption>
   </figure>
-  <p>Decoding is fixed per role: recruiter, integrator and evaluator run at temperature 0; hypothesizers run at temperature 0.7 so their solution paths differ. Both model families are scored by the same separate <code>gpt-oss-120b</code> evaluator.</p>
+  <p>Decoding is fixed per role: recruiter, integrator and evaluator run at temperature 0; hypothesizers run at temperature 0.7 so their solution paths differ. Both model families are scored by the same separate <code>gpt-oss-120b</code> evaluator. The five benchmarks are Omni-MATH-2, JEEBench, SciBench, LAB-Bench and MaScQA.</p>
 </section>
 
 <section id="findings">
@@ -447,7 +445,7 @@ footer{padding-block:34px 52px;color:var(--muted);font-size:.9rem}
   <h3>How should I evaluate message filtering?</h3>
   <p>On held-out replays of the same problems, a Gemma rule using message-specific replay measurements beat the strongest tested correctness-only rule by 1.61 percentage points (95% interval 1.01–2.25, Table 6). Predicting which messages to keep on unseen problems remains open.</p>
   <h3>What happens when a message changes the final answer?</h3>
-  <p>Use the archived replay data for the figure and tables below. The fresh-call confirmation experiment uses additional data. See <a href="https://arxiv.org/pdf/2608.14375v2">Appendix K</a> for coverage.</p>
+  <p>The figure below summarizes the bundled replay data. A single flip can reflect sampling variation.</p>
   <p>Across five mathematics and science benchmarks and two openly available model families &mdash; <code>gpt-oss-120b</code> (OSS) and <code>gemma-4-31B-it</code> (Gemma) &mdash; <strong>wrong-helpful messages appear in every benchmark&ndash;model combination.</strong></p>
 
   <h3>Among wrong-answer messages that flipped correctness, the helpful share varied</h3>
@@ -483,128 +481,14 @@ footer{padding-block:34px 52px;color:var(--muted);font-size:.9rem}
   </div>
   <p>16,724 saved submissions replayed with three open evaluators. <code>Meta-Llama-3.1-70B-Instruct</code> and <code>gemma-3-27b-it</code> appear here <strong>only as evaluators</strong> in this agreement check &mdash; they are not actor model families in the study.</p>
 
-  <p style="font-size:.93rem;color:var(--muted)">Benchmark sizes and per-benchmark terms are in <a href="#resources">Table&nbsp;3</a>.</p>
+  <p>Benchmark counts and eligibility criteria are listed in the <a href="https://huggingface.co/datasets/AgentsSci/AAAI_Wrong-but-Useful">dataset card</a>.</p>
 </section>
 
 <section id="resources">
-  <h2><span class="kicker">Resources</span>Paper, code and data</h2>
-  <p>Each row links directly to the artifact. The dataset is public but <strong>not unrestricted</strong> &mdash; see the terms column before you download.</p>
-  <div class="tablewrap">
-    <table>
-      <caption><b>Table 2.</b> Public artifacts for this paper. Offline reproduction needs only the code repository; the dataset is required solely for work beyond the bundled derived data.</caption>
-      <thead>
-        <tr><th scope="col">Artifact</th><th scope="col">What it contains</th><th scope="col">Terms</th><th scope="col">Open</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <th scope="row">Paper</th>
-          <td>Full paper, methods and appendix.</td>
-          <td><span class="pill">arXiv</span></td>
-          <td><a class="rlink" href="https://arxiv.org/abs/2608.14375">arXiv:2608.14375</a> &middot; <a class="rlink" href="https://arxiv.org/pdf/2608.14375">PDF</a></td>
-        </tr>
-        <tr>
-          <th scope="row">Code</th>
-          <td>DHD implementation, analysis pipeline, bundled derived data and figure inputs, tests</td>
-          <td><span class="pill ok">MIT</span></td>
-          <td><a class="rlink" href="https://github.com/ChihHsuan-Yang/AAAI_Wrong-but-Useful">GitHub repository</a></td>
-        </tr>
-        <tr>
-          <th scope="row">Dataset</th>
-          <td>Trajectory-value measurements, hypotheses, interventions, replay labels, registry and provenance</td>
-          <td><span class="pill no">Non-commercial</span> <span class="pill no">No training on LAB-Bench</span></td>
-          <td><a class="rlink" href="https://huggingface.co/datasets/AgentsSci/AAAI_Wrong-but-Useful">Hugging Face dataset card</a></td>
-        </tr>
-        <tr>
-          <th scope="row">Model</th>
-          <td><em>None.</em> No checkpoint was trained for this paper</td>
-          <td><span class="pill">n/a</span></td>
-          <td><span style="color:var(--muted)">Not applicable &mdash; upstream endpoints only</span></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h3>Benchmarks and model families</h3>
-  <div class="tablewrap">
-    <table>
-      <caption><b>Table 3.</b> The five-benchmark suite. <em>N</em> is the number of unique problems in each evaluated slice; each is measured under both actor model families.</caption>
-      <thead>
-        <tr><th scope="col">Benchmark</th><th scope="col">Domain and format</th><th scope="col" class="num">Problems</th><th scope="col">Upstream terms</th><th scope="col">Source</th></tr>
-      </thead>
-      <tbody>
-        <tr><th scope="row">Omni-MATH-2</th><td>Open-answer competition mathematics</td><td class="num">4,181</td><td><span class="pill">Apache-2.0<sup>&#8224;</sup></span></td><td><a class="rlink" href="https://huggingface.co/datasets/martheballon/Omni-MATH-2">Hugging Face</a></td></tr>
-        <tr><th scope="row">JEEBench</th><td>Mixed-choice and numeric exam science</td><td class="num">515</td><td><span class="pill ok">MIT</span></td><td><a class="rlink" href="https://github.com/dair-iitd/jeebench">GitHub</a></td></tr>
-        <tr><th scope="row">SciBench</th><td>Numeric and short-answer college science</td><td class="num">580</td><td><span class="pill ok">MIT</span></td><td><a class="rlink" href="https://github.com/mandyyyyii/scibench">GitHub</a></td></tr>
-        <tr><th scope="row">LAB-Bench</th><td>Long-evidence multiple-choice biology</td><td class="num">741</td><td><span class="pill no">CC BY-SA 4.0 &middot; do not train</span></td><td><a class="rlink" href="https://huggingface.co/datasets/futurehouse/lab-bench">Hugging Face</a></td></tr>
-        <tr><th scope="row">MaScQA</th><td>Mixed-format materials science</td><td class="num">649<sup><a href="#fn-mascqa">&#8225;</a></sup></td><td><span class="pill no">CC BY-NC-SA 4.0</span></td><td><a class="rlink" href="https://github.com/M3RG-IITD/MaScQA">GitHub</a></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p style="font-size:.88rem;color:var(--muted)"><sup>&#8224;</sup> The dataset registry records Apache-2.0 for Omni-MATH-2 while the authors&rsquo; own <code>DATA.md</code> disagrees; we have not adjudicated this, so treat those terms as unsettled.
-  <span id="fn-mascqa"><sup>&#8225;</sup> MaScQA contains 650 raw rows; one is an exact duplicate, so all analyses collapse it to 649 unique problems.</span></p>
-
-  <h3>Actor and evaluator models</h3>
-  <div class="tablewrap">
-    <table>
-      <caption><b>Table 4.</b> Upstream model families, accessed through inference endpoints. No weights were trained or redistributed for this paper.</caption>
-      <thead>
-        <tr><th scope="col">Model</th><th scope="col">Role in this paper</th><th scope="col">Decoding</th><th scope="col">Upstream</th></tr>
-      </thead>
-      <tbody>
-        <tr><th scope="row"><code>gpt-oss-120b</code></th><td><span class="pill ok">Actor</span> (&ldquo;OSS&rdquo;), and the shared evaluator for both families</td><td>Hypothesizer T&nbsp;=&nbsp;0.7; recruiter, integrator, evaluator T&nbsp;=&nbsp;0</td><td><a class="rlink" href="https://huggingface.co/openai/gpt-oss-120b">Model card</a></td></tr>
-        <tr><th scope="row"><code>gemma-4-31B-it</code></th><td><span class="pill ok">Actor</span> (&ldquo;Gemma&rdquo;)</td><td>Same role-specific settings</td><td><a class="rlink" href="https://huggingface.co/google/gemma-4-31b-it">Model card</a></td></tr>
-        <tr><th scope="row"><code>Meta-Llama-3.1-70B-Instruct</code></th><td><span class="pill">Evaluator only</span> &mdash; cross-evaluator agreement check</td><td>T&nbsp;=&nbsp;0</td><td><a class="rlink" href="https://huggingface.co/meta-llama/Llama-3.1-70B-Instruct">Model card</a></td></tr>
-        <tr><th scope="row"><code>gemma-3-27b-it</code></th><td><span class="pill">Evaluator only</span> &mdash; cross-evaluator agreement check</td><td>T&nbsp;=&nbsp;0</td><td><a class="rlink" href="https://huggingface.co/google/gemma-3-27b-it">Model card</a></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p style="font-size:.88rem;color:var(--muted)">Llama-3.1-70B and gemma-3-27b-it appear <strong>only</strong> in the evaluator-agreement check. They are not actor model families in this study.</p>
-</section>
-
-<section id="reproduce">
-  <h2><span class="kicker">Reproducibility</span>Reproduce the original archive analysis</h2>
-  <p>There is an important distinction between <em>offline analysis reproduction</em> and <em>live model regeneration</em>, and they are not equally available.</p>
-  <div class="tablewrap">
-    <table>
-      <caption><b>Table 5.</b> Four reproduction levels and what each actually requires. Only Level 1 is fully open to a newcomer with no endpoint.</caption>
-      <thead><tr><th scope="col">Level</th><th scope="col">What it does</th><th scope="col">What you need</th><th scope="col">Open to a newcomer?</th></tr></thead>
-      <tbody>
-        <tr><td>1. Offline</td><td>Install, unit tests, checksum validation, regenerate figures and summary tables from data bundled in the repository</td><td>Python &ge; 3.11</td><td><strong>Yes, fully.</strong> This is the reproduction path.</td></tr>
-        <tr><td>2. Live protocol</td><td>Run DHD on the bundled fixture against an endpoint you control</td><td>Level 1 plus your own OpenAI-compatible endpoint</td><td>Yes, if you bring an endpoint</td></tr>
-        <tr><td>3. Component masking</td><td>Matched masking arms on pools you generate</td><td>Level 2 plus cached pools</td><td>Mechanism yes; see repository caveats</td></tr>
-        <tr><td>4. Full regeneration</td><td>The complete five-benchmark, two-family campaign</td><td>Benchmark licenses and HPC-scale inference</td><td>Not realistically</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <h3>Offline reproduction, from a clean machine</h3>
-<pre><code>git clone https://github.com/ChihHsuan-Yang/AAAI_Wrong-but-Useful.git
-cd AAAI_Wrong-but-Useful
-python3 -m venv .venv &amp;&amp; source .venv/bin/activate   # Python &gt;= 3.11
-python -m pip install -r requirements.lock
-python -m pytest                    # unit tests
-python scripts/validate_inputs.py   # checksum-validate bundled data
-bash scripts/reproduce_analysis.sh  # regenerate figures and summary tables</code></pre>
-  <p>No API key, endpoint, cluster account, or author filesystem is needed for this path. To run new model calls you supply your own endpoint through environment variables; a dry run prints the resolved per-role model identities before any request is made.</p>
-  <div class="note">
-    <strong>What the offline check does and does not verify.</strong> The analysis gate recomputes the in-pool leave-one-out tables and a fixed set of summary fields. Rows and columns outside that scope are shipped and checksum-validated, but are not re-derived by the analysis step. See the reproduction map for individual inputs and outputs.
-  </div>
-  <p>Full details, expected outputs, troubleshooting and a per-artifact reproduction map are in the <a href="https://github.com/ChihHsuan-Yang/AAAI_Wrong-but-Useful">repository README</a>, <code>docs/PAPER_REPRODUCTION_MAP.md</code> and <code>docs/MODEL_DEPENDENCIES.md</code>. Find the archived figure inputs in <a href="https://huggingface.co/datasets/AgentsSci/AAAI_Wrong-but-Useful/tree/main/paper_derived">paper_derived</a>.</p>
-</section>
-
-<section id="data">
-  <h2><span class="kicker">Access</span>Data and models</h2>
-  <h3>No model is released, and none is needed</h3>
-  <div class="note">
-    <strong>This work does not release a paper-specific trained model.</strong> Nothing was fine-tuned for this paper. Experiments use openly available upstream model families through inference endpoints, so <strong>no model download is required or provided</strong>. The hosted endpoints did not expose weight-revision hashes, so the paper reports model identifiers, prompt configurations, decoding settings and per-run provenance instead of a checkpoint hash.
-  </div>
-  <h3>Dataset access</h3>
-  <p>The full measurement archive is public at <a href="https://huggingface.co/datasets/AgentsSci/AAAI_Wrong-but-Useful">AgentsSci/AAAI_Wrong-but-Useful</a>. It contains third-party benchmark question text and raw model messages, so it carries the upstream benchmarks' own terms and <strong>is not unrestricted</strong>:</p>
-  <ul class="tight">
-    <li><strong>Non-commercial as a whole.</strong> MaScQA content is CC BY-NC-SA 4.0, so the dataset as a whole cannot be used commercially. Each subset remains subject to its upstream terms. The archive documents conflicting Omni-MATH-2 license records.</li>
-    <li><strong>Do not train on the LAB-Bench subset.</strong> LAB-Bench is CC BY-SA 4.0 and carries an upstream do-not-train request. The canary string that would normally enforce this automatically is <strong>absent</strong> from the released files (measured: 0 of 1,542 rows), so a contamination filter will not catch it &mdash; exclude <code>benchmark_id = labbench</code> explicitly.</li>
-  </ul>
-  <p>Read the dataset card before downloading. Offline reproduction does not require the dataset: the derived data and figure inputs for that path are bundled in the code repository.</p>
-
+  <h2>Use the data and code</h2>
+  <p id="reproduce">To reproduce the leave-one-out analysis, install the dependencies in the <a href="https://github.com/ChihHsuan-Yang/AAAI_Wrong-but-Useful/blob/main/REPRODUCE.md">reproduction guide</a> and run the command below from the repository root. The bundled replay data regenerate six figures and two robustness tables. See the <a href="https://github.com/ChihHsuan-Yang/AAAI_Wrong-but-Useful/blob/main/docs/PAPER_REPRODUCTION_MAP.md">figure and table map</a> for the available inputs. The fresh-call confirmation experiment uses additional data.</p>
+  <pre><code>bash scripts/reproduce_analysis.sh</code></pre>
+  <p id="data">For individual hypotheses, removal events and their outcomes, open the <a href="https://huggingface.co/datasets/AgentsSci/AAAI_Wrong-but-Useful">Hugging Face dataset</a> and use its paper-scope filter. The full dataset is non-commercial. Do not train on LAB-Bench. Its contamination canary is absent. The <a href="https://huggingface.co/datasets/AgentsSci/AAAI_Wrong-but-Useful/blob/main/LICENSE">source terms</a> apply to subsets, with conflicting records for Omni-MATH-2.</p>
 </section>
 
 <section id="limits">

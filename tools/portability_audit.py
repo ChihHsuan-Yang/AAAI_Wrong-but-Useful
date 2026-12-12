@@ -252,57 +252,8 @@ def line_digest(line: str) -> str:
     return hashlib.sha256(line.strip().encode("utf-8")).hexdigest()
 
 
-#: Exemptions are deliberate historical provenance only: the lines in
-#: release_notes/PROVENANCE.md that record exactly which private strings were
-#: replaced. A substitution you cannot see is a substitution you cannot check,
-#: so those lines must survive -- and nothing else is exempt anywhere.
-#: Regenerate a digest with:
-#:   python -c "import sys;from tools.portability_audit import line_digest;\
-#:              print(line_digest(sys.argv[1]))" "<the exact line>"
-ALLOWLIST: list[Allowed] = [
-    Allowed(
-        "release_notes/PROVENANCE.md", "anonymous_artifact_name",
-        "fbabeb0a096bef6affd59a65f52955213af0ea02280ac0268a3e904e2e92d747",
-        "top directory `<old name>/` -> repository root",
-        "Provenance: records the directory name inside the arXiv ancillary zip "
-        "this repository was built from. A reader verifying the lineage needs "
-        "the original name.",
-    ),
-    Allowed(
-        "release_notes/PROVENANCE.md", "anonymous_authors",
-        "8f96fd529a2d5beedb76a2a0aca6cf71686930cdc500fd28d519bcf44eefafb8",
-        "the LICENSE copyright line -> the ten named authors",
-        "Provenance: records the exact LICENSE copyright line that was replaced, "
-        "so the substitution is auditable rather than asserted.",
-    ),
-    Allowed(
-        "release_notes/PROVENANCE.md", "anonymous_artifact_name",
-        "68fb319fcabf8c5411268bc7340906b88147a393c2047e5c0651e3c5a21f45b8",
-        "the manifest artifact field -> AAAI_Wrong-but-Useful",
-        "Provenance: records the exact manifest value that was replaced.",
-    ),
-    Allowed(
-        "release_notes/PROVENANCE.md", "anonymous_artifact_name",
-        "d776e85f9ebb13d3e67d5a2c4608160ebd8b53df0482c08390e4c691e253007a",
-        "the pyproject description -> the paper's title",
-        "Provenance: records the exact pyproject description that was replaced.",
-    ),
-    Allowed(
-        "release_notes/PROVENANCE.md", "anonymity_language",
-        "96bec63c8760c5c241d5b35063c4bcf7fd9a2b29414774f2c75a13346eb4503f",
-        "the upstream self-scan -> tools/portability_audit.py",
-        "Provenance: records which upstream test this audit replaced, and why "
-        "the property being enforced changed.",
-    ),
-    Allowed(
-        "release_notes/PROVENANCE.md", "internal_framework",
-        "83214573255d85c0a49d4d706cd9a1c49080853842c0728f5b37a21b48046d19",
-        "names the internal framework the analyses were decoupled from",
-        "Provenance: the porting note's whole point is that these analyses no "
-        "longer depend on that framework; naming it is what makes the claim "
-        "checkable.",
-    ),
-]
+# No current documentation requires a scanner exception.
+ALLOWLIST: list[Allowed] = []
 
 
 def iter_files(root: Path) -> list[Path]:

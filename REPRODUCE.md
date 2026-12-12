@@ -192,3 +192,10 @@ per-benchmark shards this repository does not publish:
 `offline_routing_analysis.py` (the only generator for `tab:app_single_full_2x2`)
 and `trace_example_report.py` (whose outputs embed benchmark question text and
 are **not** redistributable). See [Data and Licensing](DATA.md) before acquiring benchmark inputs.
+
+
+## Artifact provenance
+
+The core protocol, figure inputs, configurations, analysis scripts, bundled derived records and lockfile come from the authors’ arXiv ancillary archive, `reproducibility_artifact.zip` (SHA-256 `432fa40096ff141b935831727c7342eb8a1948195334ced11c80a0f55095694a`). The [archived copy](https://huggingface.co/datasets/AgentsSci/AAAI_Wrong-but-Useful/tree/04a8aa45d4f77bef5bb9b7f4f19a2d42f04ae783/paper_derived) contains the underlying analyses and tables.
+
+This repository also includes the authors’ [replay analyses](analysis/replay/) for single-message outcomes, component masking and trace selection, and the [content-control runner](scripts/run_content_control.py). These scripts require the inputs identified in the [reproduction map](docs/PAPER_REPRODUCTION_MAP.md). To verify the local distribution, run `shasum -a 256 -c SHA256SUMS`. The dataset’s file-level checksums and benchmark terms are separate from this code release.

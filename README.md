@@ -19,7 +19,7 @@ An agent team can filter proposals by their final answers, but a message with a 
 
 ## Reproduce the archive analysis
 
-The bundled data support offline regeneration of six figures, leave-one-out summary counts and two robustness tables from the [original measurement study](https://arxiv.org/abs/2608.14375v1). The fresh-call confirmation experiment is outside this archive's coverage. The [reproduction map](docs/PAPER_REPRODUCTION_MAP.md) identifies the inputs available for each result.
+Use the bundled replay data to regenerate six figures, leave-one-out summary counts and two robustness tables for the [leave-one-out measurement study](https://arxiv.org/abs/2608.14375v1). The fresh-call confirmation experiment is outside this archive's coverage. The [reproduction map](docs/PAPER_REPRODUCTION_MAP.md) identifies the inputs available for each result.
 
 From the repository root, use Python 3.11 or later and run:
 
