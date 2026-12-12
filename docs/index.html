@@ -296,13 +296,17 @@ nav.toc a:hover{color:var(--accent)}
 .tk p{margin:8px 0 0;font-size:.93rem;color:var(--fg);line-height:1.6}
 
 /* ---------- sections ---------- */
-section{padding-block:46px;border-bottom:1px solid var(--line)}
+section{padding-block:clamp(20px,3vw,32px);border-bottom:1px solid var(--line)}
 h2{font-size:1.55rem;margin:0 0 16px;letter-spacing:-.014em;font-weight:720}
 h2 .kicker{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.075em;
   color:var(--accent);font-weight:700;margin-bottom:5px}
 h3{font-size:1.1rem;margin:30px 0 9px;font-weight:660}
 p{margin:0 0 15px;max-width:72ch}
-figure{margin:26px 0 8px}
+figure{max-width:72ch;margin:18px 0}
+figure a{display:block;width:fit-content;max-width:100%}
+figure a img{display:block;width:auto;height:auto;max-width:100%;max-height:min(20rem,44vh);border:0;border-radius:0}
+details>summary{cursor:pointer;color:var(--accent);font-weight:600;padding:.65rem 0}
+details[open]>summary{margin-bottom:.5rem}
 figure img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:var(--rad);background:#fff}
 figcaption{color:var(--muted);font-size:.88rem;margin-top:10px;line-height:1.6;max-width:78ch}
 .note{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--rad);
@@ -405,13 +409,11 @@ footer{padding-block:34px 52px;color:var(--muted);font-size:.9rem}
 
 <section id="idea">
   <h2><span class="kicker">The distinction</span>Correctness is not value</h2>
-  <p>Multi-agent systems routinely decide which messages should shape a final answer using agreement, confidence, or automated scores. That filtering assumes a message likely to be <em>correct</em> is also worth <em>keeping</em>.</p>
-  <p>This paper separates two different judgments about the same message:</p>
+
   <ul class="tight">
     <li><strong>Proposal correctness</strong> &mdash; is the message's own answer right?</li>
     <li><strong>Trajectory value</strong> &mdash; does making the whole message available help or harm the reasoning that follows?</li>
   </ul>
-  <p>These come apart in both directions. A message with a wrong answer may still help the receiver arrive at a correct solution. The bundled replay data also include cases where a correct proposal accompanies a worse outcome. <strong>answer correctness is informative, but it does not determine trajectory value.</strong></p>
 </section>
 
 <section id="abstract">
@@ -424,15 +426,17 @@ footer{padding-block:34px 52px;color:var(--muted);font-size:.9rem}
   <h2><span class="kicker">Method</span>Diverse Hypothesis Deliberation</h2>
   <p>DHD is a controlled measurement protocol. For each problem a recruiter assigns five problem-specific roles without seeing the ground-truth answer. Five hypothesizers each produce one structured message. An integrator then synthesizes a final answer, and a separate evaluator compares that answer to ground truth.</p>
   <p>The measurement comes from <strong>replay</strong>: the five messages are cached, and the same integrator is run again with each message either available or hidden. Comparing the outcomes isolates one message's contribution &mdash; its trajectory value &mdash; while holding everything else fixed.</p>
+  <details><summary>Protocol and replay diagrams</summary>
   <figure>
-    <img src="assets/fig_DHD_diagram_corrected.png" alt="Pipeline diagram. A problem and ground truth enter a dynamic recruiter, which assigns five problem-specific roles such as chemist, physicist, scientist and engineer without seeing the reference answer. Each hypothesizer independently produces one structured cached message. An integrator synthesizes selected messages into a final answer across pool sizes k equals 0 through 4. A separate evaluator compares the final answer to ground truth and returns pass or fail.">
+    <a href="assets/fig_DHD_diagram_corrected.png"><img src="assets/fig_DHD_diagram_corrected.png" alt="Pipeline diagram. A problem and ground truth enter a dynamic recruiter, which assigns five problem-specific roles such as chemist, physicist, scientist and engineer without seeing the reference answer. Each hypothesizer independently produces one structured cached message. An integrator synthesizes selected messages into a final answer across pool sizes k equals 0 through 4. A separate evaluator compares the final answer to ground truth and returns pass or fail."></a>
     <figcaption>The DHD protocol. The recruiter never sees the reference answer; the evaluator sees only the submitted answer and an evaluator-only ground truth, never agent reasoning.</figcaption>
   </figure>
   <figure>
-    <img src="assets/fig_LOO_diagram_corrected.png" alt="Diagram of two replay mechanisms drawn from the same cached messages. In-pool leave-one-out replay hides one message at a time from the full five-message pool. Single-message replay compares an integrator given one message against an integrator given none.">
+    <a href="assets/fig_LOO_diagram_corrected.png"><img src="assets/fig_LOO_diagram_corrected.png" alt="Diagram of two replay mechanisms drawn from the same cached messages. In-pool leave-one-out replay hides one message at a time from the full five-message pool. Single-message replay compares an integrator given one message against an integrator given none."></a>
     <figcaption>Two replay mechanisms give complementary views of trajectory value from the same cached messages.</figcaption>
   </figure>
   <p>Decoding is fixed per role: recruiter, integrator and evaluator run at temperature 0; hypothesizers run at temperature 0.7 so their solution paths differ. Both model families are scored by the same separate <code>gpt-oss-120b</code> evaluator. The five benchmarks are Omni-MATH-2, JEEBench, SciBench, LAB-Bench and MaScQA.</p>
+  </details>
 </section>
 
 <section id="findings">
@@ -445,6 +449,7 @@ footer{padding-block:34px 52px;color:var(--muted);font-size:.9rem}
   </figure>
   <h3>How should I evaluate message filtering?</h3>
   <p>On held-out replays of the same problems, a Gemma rule using message-specific replay measurements beat the strongest tested correctness-only rule by 1.61 percentage points (95% interval 1.01–2.25, Table 6). Predicting which messages to keep on unseen problems remains open.</p>
+  <details><summary>Benchmark breakdowns and evaluator checks</summary>
   <h3>What happens when a message changes the final answer?</h3>
   <p>The figure below summarizes the bundled replay data. A single flip can reflect sampling variation.</p>
   <p>Across five mathematics and science benchmarks and two openly available model families &mdash; <code>gpt-oss-120b</code> (OSS) and <code>gemma-4-31B-it</code> (Gemma) &mdash; <strong>wrong-helpful messages appear in every benchmark&ndash;model combination.</strong></p>
@@ -455,7 +460,7 @@ footer{padding-block:34px 52px;color:var(--muted);font-size:.9rem}
     <strong>Read this per model, not per benchmark.</strong> The &ldquo;more than four in ten&rdquo; result is pooled within each model family. Individual benchmark cells range from about 24% to about 50%. What holds in <em>every</em> benchmark&ndash;model cell is the weaker, still-central claim: wrong-helpful messages are always present.
   </div>
   <figure>
-    <img src="assets/fig_cross_benchmark_trajectory_value.png" alt="Grid of helpful and harmful shares across five benchmarks and two model families. Left block, wrong answer with helpful effect: Omni-MATH-2 44.1 percent OSS and 48.6 percent Gemma; JEEBench 39.2 and 49.6; SciBench 37.0 and 38.5; LAB-Bench 35.4 and 29.3; MaScQA 26.9 and 23.6. Right block, correct answer with harmful effect: Omni-MATH-2 33.0 and 24.6; JEEBench 38.8 and 17.9; SciBench 33.6 and 42.3; LAB-Bench 39.7 and 15.1; MaScQA 18.3 and 2.8.">
+    <a href="assets/fig_cross_benchmark_trajectory_value.png"><img src="assets/fig_cross_benchmark_trajectory_value.png" alt="Grid of helpful and harmful shares across five benchmarks and two model families. Left block, wrong answer with helpful effect: Omni-MATH-2 44.1 percent OSS and 48.6 percent Gemma; JEEBench 39.2 and 49.6; SciBench 37.0 and 38.5; LAB-Bench 35.4 and 29.3; MaScQA 26.9 and 23.6. Right block, correct answer with harmful effect: Omni-MATH-2 33.0 and 24.6; JEEBench 38.8 and 17.9; SciBench 33.6 and 42.3; LAB-Bench 39.7 and 15.1; MaScQA 18.3 and 2.8."></a>
     <figcaption>Off-diagonal outcomes across benchmarks and model families. Left: helpful share among flips from wrong-answer messages. Right: harmful share among flips from correct-answer messages &mdash; the converse error is real too, reaching 42.3% in one cell.</figcaption>
   </figure>
 
@@ -483,6 +488,7 @@ footer{padding-block:34px 52px;color:var(--muted);font-size:.9rem}
   <p>16,724 saved submissions replayed with three open evaluators. <code>Meta-Llama-3.1-70B-Instruct</code> and <code>gemma-3-27b-it</code> appear here <strong>only as evaluators</strong> in this agreement check &mdash; they are not actor model families in the study.</p>
 
   <p>Benchmark counts and eligibility criteria are listed in the <a href="https://huggingface.co/datasets/AgentsSci/AAAI_Wrong-but-Useful">dataset card</a>.</p>
+  </details>
 </section>
 
 <section id="resources">
@@ -494,7 +500,7 @@ footer{padding-block:34px 52px;color:var(--muted);font-size:.9rem}
 
 <section id="limits">
   <h2><span class="kicker">Scope</span>Limitations</h2>
-  <p>The estimates describe a particular experimental setup.</p>
+  <details><summary>Where the replay results apply</summary>
   <ul class="tight">
     <li>Trajectory-value labels describe a message&ndash;pool&ndash;integrator context, not an intrinsic property of text; individual signs can change even with fixed problems and messages.</li>
     <li>Repetition reduces but does not eliminate uncertainty, and the fifth-block analysis measures same-problem opportunity rather than unseen-problem generalization.</li>
@@ -503,6 +509,7 @@ footer{padding-block:34px 52px;color:var(--muted);font-size:.9rem}
     <li>Results may not transfer to interactive debate, heterogeneous agent models, frontier models, or tasks without a stable ground-truth answer.</li>
     <li>Gemma rates condition on complete replay records, and compound labels are more evaluator-sensitive than individual answers.</li>
   </ul>
+  </details>
 </section>
 
 <section id="related">
@@ -512,6 +519,7 @@ footer{padding-block:34px 52px;color:var(--muted);font-size:.9rem}
 
 <section id="cite">
   <h2><span class="kicker">Citation</span>Cite this work</h2>
+<details><summary>BibTeX</summary>
 <pre><code>@misc{yang2026wrongbutuseful,
   title         = {Wrong but Useful: Trajectory Value Beyond Answer
                    Correctness in Multi-Agent Messages},
@@ -525,6 +533,7 @@ footer{padding-block:34px 52px;color:var(--muted);font-size:.9rem}
   primaryClass  = {cs.AI},
   url           = {https://arxiv.org/abs/2608.14375}
 }</code></pre>
+</details>
   <h3>Acknowledgments</h3>
   <p>This research used resources of the Argonne Leadership Computing Facility, a U.S. Department of Energy (DOE) Office of Science user facility at Argonne National Laboratory (ANL) operated under Contract No.&nbsp;DE-AC02-06CH11357. The work was also supported under the same contract by the DOE Office of Science's Advanced Scientific Computing Research Program and by Laboratory Directed Research and Development (LDRD) funding from ANL, provided by the Director, DOE Office of Science.</p>
 </section>
