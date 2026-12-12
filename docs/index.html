@@ -3,24 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wrong but Useful &mdash; Trajectory Value Beyond Answer Correctness in Multi-Agent Messages</title>
-<meta name="description" content="DHD measures whether making a multi-agent message available helps or harms downstream reasoning. Wrong answers can still be useful. AAAI paper, code, and dataset.">
+<title>Wrong but Useful | Should multi-agent systems discard incorrect answers?</title>
+<meta name="description" content="Should LLM agents discard incorrect answers? Controlled replays on five math and science benchmarks measure how individual messages affect a downstream solver.">
 <link rel="canonical" href="https://chihhsuan-yang.github.io/AAAI_Wrong-but-Useful/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Wrong but Useful: Trajectory Value Beyond Answer Correctness in Multi-Agent Messages">
-<meta property="og:description" content="A wrong answer can still carry a useful decomposition or constraint. DHD measures trajectory value by replaying the same integrator with each message available or hidden.">
+<meta property="og:title" content="Should multi-agent systems discard incorrect answers? | Wrong but Useful">
+<meta property="og:description" content="Should LLM agents discard incorrect answers? Controlled replays on five math and science benchmarks measure how individual messages affect a downstream solver.">
 <meta property="og:url" content="https://chihhsuan-yang.github.io/AAAI_Wrong-but-Useful/">
 <meta property="og:image" content="https://chihhsuan-yang.github.io/AAAI_Wrong-but-Useful/assets/fig_DHD_diagram_corrected.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="author" content="Chih-Hsuan Yang, Anjir Ahmed Chowdhury, Cheng-Hau Yang, Weijian Zheng, Fernando Llorente, Xiaolong Ma, Xinyang Li, Eliu A. Huerta, Ian T. Foster, Rajeev Thakur">
-<meta name="keywords" content="Wrong but Useful,trajectory value,DHD,multi-agent messages,multi-agent systems,LLM agents,counterfactual replay,Chih-Hsuan Yang,Bella Yang,Argonne National Laboratory,AAAI">
+<meta name="author" content="Chih-Hsuan Yang, Anjir Ahmed Chowdhury, Cheng-Hau Yang, Weijian Zheng, Fernando Llorente, Xiaolong Ma, Xinyang Li, Eliu A. Huerta, Feng Yan, Ian T. Foster, Rajeev Thakur">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta property="og:site_name" content="Wrong but Useful">
 <meta property="og:locale" content="en_US">
 <meta property="og:image:alt" content="Diagram of the DHD protocol: the same integrator is replayed with each multi-agent message available or hidden.">
-<meta name="twitter:title" content="Wrong but Useful: Trajectory Value Beyond Answer Correctness in Multi-Agent Messages">
-<meta name="twitter:description" content="A wrong answer can still carry a useful decomposition or constraint. DHD measures trajectory value by replaying the same integrator with each message available or hidden.">
+<meta name="twitter:title" content="Should multi-agent systems discard incorrect answers? | Wrong but Useful">
+<meta name="twitter:description" content="Should LLM agents discard incorrect answers? Controlled replays on five math and science benchmarks measure how individual messages affect a downstream solver.">
 <meta name="twitter:image" content="https://chihhsuan-yang.github.io/AAAI_Wrong-but-Useful/assets/fig_DHD_diagram_corrected.png">
 <meta name="twitter:image:alt" content="Diagram of the DHD protocol for measuring trajectory value in multi-agent messages.">
 <meta name="citation_title" content="Wrong but Useful: Trajectory Value Beyond Answer Correctness in Multi-Agent Messages">
@@ -32,12 +31,13 @@
 <meta name="citation_author" content="Ma, Xiaolong">
 <meta name="citation_author" content="Li, Xinyang">
 <meta name="citation_author" content="Huerta, Eliu A.">
+<meta name="citation_author" content="Yan, Feng">
 <meta name="citation_author" content="Foster, Ian T.">
 <meta name="citation_author" content="Thakur, Rajeev">
 <meta name="citation_publication_date" content="2026/08/14">
 <meta name="citation_arxiv_id" content="2608.14375">
 <meta name="citation_doi" content="10.48550/arXiv.2608.14375">
-<meta name="citation_pdf_url" content="https://arxiv.org/pdf/2608.14375">
+<meta name="citation_pdf_url" content="https://chihhsuan-yang.github.io/AAAI_Wrong-but-Useful/paper.pdf">
 <meta name="citation_abstract_html_url" content="https://arxiv.org/abs/2608.14375">
 <script type="application/ld+json">
 {
@@ -48,8 +48,8 @@
    "@id": "https://chihhsuan-yang.github.io/AAAI_Wrong-but-Useful/#article",
    "headline": "Wrong but Useful: Trajectory Value Beyond Answer Correctness in Multi-Agent Messages",
    "name": "Wrong but Useful: Trajectory Value Beyond Answer Correctness in Multi-Agent Messages",
-   "description": "DHD measures whether making a multi-agent message available helps or harms downstream reasoning by replaying the same integrator with each message available or hidden. A message whose own answer is wrong can still carry the decomposition or constraint another agent needs. Paper, code, and dataset by Chih-Hsuan (Bella) Yang and colleagues at Argonne National Laboratory.",
-   "url": "https://chihhsuan-yang.github.io/AAAI_Wrong-but-Useful/",
+   "description": "A solution can end with a wrong answer and still help another solver. In multi-agent reasoning, evaluating only a message's proposed answer can therefore miss its contribution to the receiver. We measure this contribution as trajectory value: the change in a fixed integrator's probability of answering correctly when a cached message is present rather than removed. Controlled replay across five benchmarks and two model families separates message effects from identical-input variation. The strongest evidence is for Gemma: in a pre-registered fresh-call re-test, 34 of 73 selected wrong-answer messages pass individual confirmation, exceeding control-calibrated upper bounds on expected false confirmations of 11.4--20.8. The finding is benchmark-dependent and the conservative criterion no longer passes without SciBench. A blinded two-author audit supports the selected answer labels, while neutral replacements show that the helpful effect is not explained solely by message length and position. On held-out replay blocks of the same problems, a message-specific removal rule improves accuracy over the strongest tested correctness-only rule by 1.61 percentage points [1.01, 2.25]. Post hoc analysis localizes most of this gap to pools containing no correct proposal. Evidence for gpt-oss is weaker, and the tested predictors do not establish a practical way to identify useful errors in advance. The results support measuring answer correctness and receiver benefit separately, with value understood as conditional on the message pool, receiver and generation format.",
+   "url": "https://arxiv.org/abs/2608.14375",
    "image": "https://chihhsuan-yang.github.io/AAAI_Wrong-but-Useful/assets/fig_DHD_diagram_corrected.png",
    "inLanguage": "en",
    "datePublished": "2026-08-14",
@@ -126,6 +126,14 @@
     },
     {
      "@type": "Person",
+     "name": "Feng Yan",
+     "affiliation": {
+      "@type": "Organization",
+      "name": "University of Houston"
+     }
+    },
+    {
+     "@type": "Person",
      "name": "Ian T. Foster",
      "affiliation": {
       "@type": "Organization",
@@ -141,11 +149,6 @@
      }
     }
    ],
-   "publisher": {
-    "@type": "Organization",
-    "name": "Argonne National Laboratory",
-    "url": "https://www.anl.gov/"
-   },
    "identifier": [
     {
      "@type": "PropertyValue",
@@ -160,8 +163,7 @@
    ],
    "sameAs": [
     "https://arxiv.org/abs/2608.14375",
-    "https://github.com/ChihHsuan-Yang/AAAI_Wrong-but-Useful",
-    "https://huggingface.co/datasets/AgentsSci/AAAI_Wrong-but-Useful"
+    "https://doi.org/10.48550/arXiv.2608.14375"
    ],
    "keywords": [
     "trajectory value",
@@ -171,21 +173,14 @@
     "counterfactual replay",
     "AI for Science"
    ],
-   "isPartOf": {
-    "@id": "https://chihhsuan-yang.github.io/AAAI_Wrong-but-Useful/#webpage"
-   },
-   "citation": {
-    "@type": "CreativeWork",
-    "name": "arXiv:2608.14375",
-    "url": "https://arxiv.org/abs/2608.14375"
-   }
+   "dateModified": "2026-10-31"
   },
   {
    "@type": "WebPage",
    "@id": "https://chihhsuan-yang.github.io/AAAI_Wrong-but-Useful/#webpage",
    "url": "https://chihhsuan-yang.github.io/AAAI_Wrong-but-Useful/",
-   "name": "Wrong but Useful: Trajectory Value Beyond Answer Correctness in Multi-Agent Messages",
-   "description": "DHD measures whether making a multi-agent message available helps or harms downstream reasoning by replaying the same integrator with each message available or hidden. A message whose own answer is wrong can still carry the decomposition or constraint another agent needs. Paper, code, and dataset by Chih-Hsuan (Bella) Yang and colleagues at Argonne National Laboratory.",
+   "name": "Should multi-agent systems discard incorrect answers? | Wrong but Useful",
+   "description": "Should LLM agents discard incorrect answers? Controlled replays on five math and science benchmarks measure how individual messages affect a downstream solver.",
    "inLanguage": "en",
    "primaryImageOfPage": {
     "@type": "ImageObject",
@@ -228,21 +223,11 @@
   {
    "@type": "Dataset",
    "@id": "https://chihhsuan-yang.github.io/AAAI_Wrong-but-Useful/#dataset",
-   "name": "Wrong but Useful: multi-agent trajectory value dataset",
-   "description": "Multi-agent trajectories and DHD trajectory-value labels released with the Wrong but Useful paper.",
+   "name": "Wrong but Useful — Multi-Agent Message Utility Dataset",
+   "description": "Original controlled-replay measurement archive. Use is subject to per-benchmark terms, including non-commercial restrictions and the LAB-Bench no-training condition.",
    "url": "https://huggingface.co/datasets/AgentsSci/AAAI_Wrong-but-Useful",
-   "creator": {
-    "@type": "Person",
-    "name": "Chih-Hsuan (Bella) Yang",
-    "alternateName": "Bella Yang"
-   },
    "isAccessibleForFree": true,
-   "license": "https://creativecommons.org/licenses/by/4.0/",
-   "distribution": {
-    "@type": "DataDownload",
-    "contentUrl": "https://huggingface.co/datasets/AgentsSci/AAAI_Wrong-but-Useful",
-    "encodingFormat": "application/json"
-   }
+   "license": "https://huggingface.co/datasets/AgentsSci/AAAI_Wrong-but-Useful/blob/main/LICENSE"
   }
  ]
 }
@@ -352,7 +337,9 @@ footer{padding-block:34px 52px;color:var(--muted);font-size:.9rem}
   padding:11px 18px;border-radius:8px;z-index:99}
 @media (max-width:620px){
   body{font-size:16px}
-  .btn{flex:1 1 100%;justify-content:center}
+  .btn{flex:1 1 110px;justify-content:center}
+  .btn .tag{display:none}
+  header{padding-block:28px 24px}
   nav.toc{position:static}
   .tk .big{font-size:1.6rem}
 }
@@ -363,16 +350,24 @@ footer{padding-block:34px 52px;color:var(--muted);font-size:.9rem}
 
 <header>
   <div class="wrap">
-    <div class="venue">arXiv:2608.14375 &nbsp;&middot;&nbsp; cs.AI &nbsp;&middot;&nbsp; submitted 14 August 2026</div>
-    <h1>Wrong but Useful: Trajectory Value Beyond Answer Correctness in Multi-Agent Messages</h1>
-    <p class="sub">A message whose own answer is wrong can still carry the decomposition, constraint, or principle another agent needs.</p>
+    <div class="venue">arXiv:2608.14375 &nbsp;&middot;&nbsp; cs.AI &nbsp;&middot;&nbsp; preprint revised 31 October 2026</div>
+    <h1>Should multi-agent systems discard incorrect answers?</h1>
+    <p class="sub">In controlled replays, some messages with a wrong answer helped another agent solve the problem.</p>
+    <p><strong>Companion paper</strong> &middot; Wrong but Useful: Trajectory Value Beyond Answer Correctness in Multi-Agent Messages</p>
     <p class="authors">
       <span><a href="https://chihhsuan-yang.github.io/" title="Chih-Hsuan (Bella) Yang — personal research homepage">Chih-Hsuan Yang</a><sup>1,&#42;</sup>,</span> <span>Anjir Ahmed Chowdhury<sup>2</sup>,</span>
       <span>Cheng-Hau Yang<sup>1</sup>,</span> <span>Weijian Zheng<sup>1</sup>,</span>
       <span>Fernando Llorente<sup>3</sup>,</span> <span>Xiaolong Ma<sup>1</sup>,</span>
-      <span>Xinyang Li<sup>2</sup>,</span> <span>Eliu A. Huerta<sup>1,4</sup>,</span>
+      <span>Xinyang Li<sup>2</sup>,</span> <span>Eliu A. Huerta<sup>1,4</sup>,</span> <span>Feng Yan<sup>2</sup>,</span>
       <span>Ian T. Foster<sup>4,1</sup>,</span> <span>Rajeev Thakur<sup>1</sup></span>
     </p>
+    <div class="btns">
+      <a class="btn" href="https://arxiv.org/abs/2608.14375">Paper <span class="tag">arXiv</span></a>
+      <a class="btn alt" href="https://arxiv.org/pdf/2608.14375">PDF</a>
+      <a class="btn alt" href="https://github.com/ChihHsuan-Yang/AAAI_Wrong-but-Useful">Code <span class="tag">GitHub</span></a>
+      <a class="btn alt" href="https://huggingface.co/datasets/AgentsSci/AAAI_Wrong-but-Useful">Data <span class="tag">Hugging Face</span></a>
+      <a class="btn alt" href="#cite">Cite</a>
+    </div>
     <div class="aff">
       <ol>
         <li>Argonne National Laboratory, Lemont, IL, USA</li>
@@ -382,13 +377,6 @@ footer{padding-block:34px 52px;color:var(--muted);font-size:.9rem}
       </ol>
       <p style="margin-top:9px"><sup>&#42;</sup>Corresponding author: <a href="mailto:bellayang@anl.gov">bellayang@anl.gov</a></p>
     </div>
-    <div class="btns">
-      <a class="btn" href="https://arxiv.org/abs/2608.14375">&#9993;&nbsp; Paper <span class="tag">arXiv</span></a>
-      <a class="btn alt" href="https://arxiv.org/pdf/2608.14375">&#9782;&nbsp; PDF</a>
-      <a class="btn alt" href="https://github.com/ChihHsuan-Yang/AAAI_Wrong-but-Useful">&#9737;&nbsp; Code <span class="tag">GitHub</span></a>
-      <a class="btn alt" href="https://huggingface.co/datasets/AgentsSci/AAAI_Wrong-but-Useful">&#9636;&nbsp; Dataset <span class="tag">Hugging Face</span></a>
-      <a class="btn alt" href="#cite">&#8220;&#8221;&nbsp; BibTeX</a>
-    </div>
   </div>
 </header>
 
@@ -396,6 +384,7 @@ footer{padding-block:34px 52px;color:var(--muted);font-size:.9rem}
   <ul>
     <li><a href="#takeaways">Key takeaways</a></li>
     <li><a href="#idea">Core idea</a></li>
+    <li><a href="#abstract">Abstract</a></li>
     <li><a href="#protocol">DHD protocol</a></li>
     <li><a href="#findings">Findings</a></li>
     <li><a href="#resources">Resources</a></li>
@@ -410,30 +399,9 @@ footer{padding-block:34px 52px;color:var(--muted);font-size:.9rem}
 <div class="wrap">
 
 <section id="takeaways" class="takeaways">
-  <h2><span class="kicker">Key takeaways</span>What this paper establishes</h2>
-  <p>Answer correctness is informative, but it does not determine whether a message helps the reasoning that follows.</p>
-  <div class="tk-grid">
-    <div class="tk">
-      <div class="big">41.9% &middot; 45.3%</div>
-      <div class="lab">Wrong, yet helpful</div>
-      <p>Among leave-one-out replays where a wrong-answer message <em>changes</em> final correctness, this share moves it in the helpful direction &mdash; OSS and Gemma respectively. Pooled per model.</p>
-    </div>
-    <div class="tk">
-      <div class="big">10 / 10</div>
-      <div class="lab">Every benchmark&ndash;model cell</div>
-      <p>Wrong-helpful messages appear in all five benchmarks under both model families. Their presence is universal; their magnitude is not.</p>
-    </div>
-    <div class="tk">
-      <div class="big">p = 0.0002</div>
-      <div class="lab">Beyond replay noise</div>
-      <p>Controlled repeats show the number of repeatable message effects is unlikely to arise from replay variation alone.</p>
-    </div>
-    <div class="tk">
-      <div class="big">No model</div>
-      <div class="lab">Nothing to download</div>
-      <p>This work releases no trained checkpoint. Experiments use openly available upstream model families through inference endpoints.</p>
-    </div>
-  </div>
+<h2>Which messages should a team keep?</h2>
+  <p>A team choosing what to share can score each proposed answer. But an incorrect solution may still help the agent assembling the final answer. We tested what changes when that agent sees the same pool of reasoning messages with one message present or removed.</p>
+  <p>In fresh tests with Gemma, 34 of 73 selected wrong-answer messages passed individual confirmation. The conservative test depended on SciBench, and the evidence for gpt-oss was weaker. These results support evaluating a communication rule by what happens to the receiver’s answer.</p>
 </section>
 
 <section id="idea">
@@ -444,7 +412,13 @@ footer{padding-block:34px 52px;color:var(--muted);font-size:.9rem}
     <li><strong>Proposal correctness</strong> &mdash; is the message's own answer right?</li>
     <li><strong>Trajectory value</strong> &mdash; does making the whole message available help or harm the reasoning that follows?</li>
   </ul>
-  <p>These come apart in both directions. A wrong answer can supply a useful decomposition or constraint; a correct answer can be paired with misleading reasoning that disrupts integration. The paper's conclusion: <strong>answer correctness is informative, but it does not determine trajectory value.</strong></p>
+  <p>These come apart in both directions. A message with a wrong answer may still help the receiver arrive at a correct solution. The original replay also records cases where a correct proposal accompanies a worse outcome. <strong>answer correctness is informative, but it does not determine trajectory value.</strong></p>
+</section>
+
+<section id="abstract">
+  <h2>Abstract</h2>
+  <p>A solution can end with a wrong answer and still help another solver. In multi-agent reasoning, evaluating only a message&#x27;s proposed answer can therefore miss its contribution to the receiver. We measure this contribution as trajectory value: the change in a fixed integrator&#x27;s probability of answering correctly when a cached message is present rather than removed. Controlled replay across five benchmarks and two model families separates message effects from identical-input variation. The strongest evidence is for Gemma: in a pre-registered fresh-call re-test, 34 of 73 selected wrong-answer messages pass individual confirmation, exceeding control-calibrated upper bounds on expected false confirmations of 11.4--20.8. The finding is benchmark-dependent and the conservative criterion no longer passes without SciBench. A blinded two-author audit supports the selected answer labels, while neutral replacements show that the helpful effect is not explained solely by message length and position. On held-out replay blocks of the same problems, a message-specific removal rule improves accuracy over the strongest tested correctness-only rule by 1.61 percentage points [1.01, 2.25]. Post hoc analysis localizes most of this gap to pools containing no correct proposal. Evidence for gpt-oss is weaker, and the tested predictors do not establish a practical way to identify useful errors in advance. The results support measuring answer correctness and receiver benefit separately, with value understood as conditional on the message pool, receiver and generation format.</p>
+  <p><a href="paper.pdf">Full paper (PDF)</a> · <a href="https://arxiv.org/abs/2608.14375v2">arXiv v2</a> · <a href="https://creativecommons.org/licenses/by/4.0/">Paper and Figure 1 licensed under CC BY 4.0</a>.</p>
 </section>
 
 <section id="protocol">
@@ -463,10 +437,20 @@ footer{padding-block:34px 52px;color:var(--muted);font-size:.9rem}
 </section>
 
 <section id="findings">
-  <h2><span class="kicker">Results</span>What the study found</h2>
+  <h2>What the study found</h2>
+  <h3>Can an incorrect message help the same receiver again?</h3>
+  <p>Gemma’s fresh-call retest repeated each selected message 20 times. The 34 confirmed candidates exceeded the conservative control estimate of 20.8 expected false confirmations. Removing SciBench from this test changed that conclusion.</p>
+  <figure>
+    <a href="assets/gemma-fresh-confirmation.png"><img src="assets/gemma-fresh-confirmation.png" alt="Gemma fresh retest of 73 selected wrong-answer messages. Thirty-four pass, above the expected false-confirmation bounds."></a>
+    <figcaption>Figure 1 of the revised paper. The investigators selected messages using earlier replays, so the fraction confirmed cannot estimate prevalence among all wrong answers. <a href="paper.pdf#page=4">Read the experiment and sensitivity analysis</a>.</figcaption>
+  </figure>
+  <h3>How should I evaluate message filtering?</h3>
+  <p>On held-out replays of the same problems, a Gemma rule using message-specific replay measurements beat the strongest tested correctness-only rule by 1.61 percentage points (95% interval 1.01–2.25, Table 6). Predicting which messages to keep on unseen problems remains open.</p>
+  <h3>Original archive results</h3>
+  <p>The following figure, tables and offline reproduction resources describe the <a href="https://arxiv.org/abs/2608.14375v1">original v1 study</a>. The public archive covers only part of the experiments in v2 (Appendix K).</p>
   <p>Across five mathematics and science benchmarks and two openly available model families &mdash; <code>gpt-oss-120b</code> (OSS) and <code>gemma-4-31B-it</code> (Gemma) &mdash; <strong>wrong-helpful messages appear in every benchmark&ndash;model combination.</strong></p>
 
-  <h3>Among flips caused by wrong-answer messages, more than four in ten are helpful</h3>
+  <h3>Among wrong-answer messages that flipped correctness, the helpful share varied</h3>
   <p>Restricted to in-pool leave-one-out replays that actually change final correctness, the helpful share for messages with a wrong proposed answer is <strong>41.9% for OSS</strong> and <strong>45.3% for Gemma</strong>. A problem-cluster bootstrap places the OSS share at 39.5&ndash;44.3%.</p>
   <div class="note">
     <strong>Read this per model, not per benchmark.</strong> The &ldquo;more than four in ten&rdquo; result is pooled within each model family. Individual benchmark cells range from about 24% to about 50%. What holds in <em>every</em> benchmark&ndash;model cell is the weaker, still-central claim: wrong-helpful messages are always present.
@@ -500,7 +484,6 @@ footer{padding-block:34px 52px;color:var(--muted);font-size:.9rem}
   <p>16,724 saved submissions replayed with three open evaluators. <code>Meta-Llama-3.1-70B-Instruct</code> and <code>gemma-3-27b-it</code> appear here <strong>only as evaluators</strong> in this agreement check &mdash; they are not actor model families in the study.</p>
 
   <p style="font-size:.93rem;color:var(--muted)">Benchmark sizes and per-benchmark terms are in <a href="#resources">Table&nbsp;3</a>.</p>
-  <p id="fn-mascqa" style="font-size:.88rem;color:var(--muted)"><strong>&dagger;</strong> MaScQA contains 650 raw rows; one row is an exact duplicate, so all analyses collapse it to 649 unique problems. Some released per-benchmark property files therefore list 650 raw rows while the analysis <em>N</em> is 649.</p>
 </section>
 
 <section id="resources">
@@ -515,7 +498,7 @@ footer{padding-block:34px 52px;color:var(--muted);font-size:.9rem}
       <tbody>
         <tr>
           <th scope="row">Paper</th>
-          <td>Full text, appendix, and an ancillary reproducibility artifact</td>
+          <td>Revised preprint and appendix. The original v1 release also has an ancillary artifact.</td>
           <td><span class="pill">arXiv</span></td>
           <td><a class="rlink" href="https://arxiv.org/abs/2608.14375">arXiv:2608.14375</a> &middot; <a class="rlink" href="https://arxiv.org/pdf/2608.14375">PDF</a></td>
         </tr>
@@ -579,7 +562,7 @@ footer{padding-block:34px 52px;color:var(--muted);font-size:.9rem}
 </section>
 
 <section id="reproduce">
-  <h2><span class="kicker">Reproducibility</span>Reproduce the study</h2>
+  <h2><span class="kicker">Reproducibility</span>Reproduce the original archive analysis</h2>
   <p>There is an important distinction between <em>offline analysis reproduction</em> and <em>live model regeneration</em>, and they are not equally available.</p>
   <div class="tablewrap">
     <table>
@@ -605,7 +588,7 @@ bash scripts/reproduce_analysis.sh  # regenerate figures and summary tables</cod
   <div class="note">
     <strong>What the offline check does and does not verify.</strong> The analysis gate recomputes the in-pool leave-one-out tables and a fixed set of summary fields. Rows and columns outside that scope are shipped and checksum-validated, but are not re-derived by the analysis step. The repository documents this explicitly rather than implying the gate validates everything.
   </div>
-  <p>Full details, expected outputs, troubleshooting and a per-artifact reproduction map are in the <a href="https://github.com/ChihHsuan-Yang/AAAI_Wrong-but-Useful">repository README</a>, <code>docs/PAPER_REPRODUCTION_MAP.md</code> and <code>docs/MODEL_DEPENDENCIES.md</code>. The paper's arXiv entry also carries an ancillary reproducibility artifact.</p>
+  <p>Full details, expected outputs, troubleshooting and a per-artifact reproduction map are in the <a href="https://github.com/ChihHsuan-Yang/AAAI_Wrong-but-Useful">repository README</a>, <code>docs/PAPER_REPRODUCTION_MAP.md</code> and <code>docs/MODEL_DEPENDENCIES.md</code>. The original v1 analysis is also mirrored under <a href="https://huggingface.co/datasets/AgentsSci/AAAI_Wrong-but-Useful/tree/main/paper_derived">paper_derived</a>.</p>
 </section>
 
 <section id="data">
@@ -617,16 +600,16 @@ bash scripts/reproduce_analysis.sh  # regenerate figures and summary tables</cod
   <h3>Dataset access</h3>
   <p>The full measurement archive is public at <a href="https://huggingface.co/datasets/AgentsSci/AAAI_Wrong-but-Useful">AgentsSci/AAAI_Wrong-but-Useful</a>. It contains third-party benchmark question text and raw model messages, so it carries the upstream benchmarks' own terms and <strong>is not unrestricted</strong>:</p>
   <ul class="tight">
-    <li><strong>Non-commercial as a whole.</strong> MaScQA content is CC BY-NC-SA 4.0, so the dataset as a whole cannot be used commercially. Excluding <code>benchmark_id = mascqa</code> gives a commercially usable subset.</li>
+    <li><strong>Non-commercial as a whole.</strong> MaScQA content is CC BY-NC-SA 4.0, so the dataset as a whole cannot be used commercially. Each subset remains subject to its upstream terms. The archive documents conflicting Omni-MATH-2 license records.</li>
     <li><strong>Do not train on the LAB-Bench subset.</strong> LAB-Bench is CC BY-SA 4.0 and carries an upstream do-not-train request. The canary string that would normally enforce this automatically is <strong>absent</strong> from the released files (measured: 0 of 1,542 rows), so a contamination filter will not catch it &mdash; exclude <code>benchmark_id = labbench</code> explicitly.</li>
   </ul>
   <p>Read the dataset card before downloading. Offline reproduction does not require the dataset: the derived data and figure inputs for that path are bundled in the code repository.</p>
-  <p>Offline reproduction does not depend on it: the derived data and figure inputs needed for the Level 1 path are bundled in the code repository itself.</p>
+
 </section>
 
 <section id="limits">
   <h2><span class="kicker">Honest scope</span>Limitations</h2>
-  <p>Quoted from the paper, because they qualify every result above.</p>
+  <p>The estimates describe a particular experimental setup.</p>
   <ul class="tight">
     <li>Trajectory-value labels describe a message&ndash;pool&ndash;integrator context, not an intrinsic property of text; individual signs can change even with fixed problems and messages.</li>
     <li>Repetition reduces but does not eliminate uncertainty, and the fifth-block analysis measures same-problem opportunity rather than unseen-problem generalization.</li>
@@ -637,6 +620,11 @@ bash scripts/reproduce_analysis.sh  # regenerate figures and summary tables</cod
   </ul>
 </section>
 
+<section id="related">
+  <h2>Related research</h2>
+  <p><a href="https://chihhsuan-yang.github.io/NeurIPS26_Precise-but-Uncoupled/">Precise but Uncoupled</a> follows a critique into the next attempted repair. <a href="https://chihhsuan-yang.github.io/AAMAS2027-ConditionalMemory/">What Is This Memory Useful For?</a> measures what stored experience contributes to a later task. Explore <a href="https://chihhsuan-yang.github.io/projects/#agent-design">four design choices for AI agents</a>.</p>
+</section>
+
 <section id="cite">
   <h2><span class="kicker">Citation</span>Cite this work</h2>
 <pre><code>@misc{yang2026wrongbutuseful,
@@ -645,7 +633,7 @@ bash scripts/reproduce_analysis.sh  # regenerate figures and summary tables</cod
   author        = {Yang, Chih-Hsuan and Chowdhury, Anjir Ahmed and
                    Yang, Cheng-Hau and Zheng, Weijian and
                    Llorente, Fernando and Ma, Xiaolong and Li, Xinyang and
-                   Huerta, Eliu A. and Foster, Ian T. and Thakur, Rajeev},
+                   Huerta, Eliu A. and Yan, Feng and Foster, Ian T. and Thakur, Rajeev},
   year          = {2026},
   eprint        = {2608.14375},
   archivePrefix = {arXiv},

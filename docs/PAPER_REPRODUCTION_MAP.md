@@ -1,8 +1,10 @@
 # Paper reproduction map
 
-One row for every figure and table in arXiv:2608.14375 -- **38 items, 10 figures
+One row for every figure and table in [arXiv:2608.14375v1](https://arxiv.org/abs/2608.14375v1) -- **38 items, 10 figures
 and 28 tables**, enumerated from `\begin{figure}` / `\begin{table}` and
 `\label{fig:|tab:}` across the paper source.
+
+The revised preprint presents additional experiments. See [v2, Appendix K](https://arxiv.org/pdf/2608.14375v2) for archive coverage.
 
 Each row carries exactly one status:
 

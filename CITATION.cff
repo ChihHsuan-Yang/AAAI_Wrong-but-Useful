@@ -26,13 +26,15 @@ authors:
   - family-names: Huerta
     given-names: Eliu A.
     affiliation: Argonne National Laboratory
+  - family-names: Yan
+    given-names: Feng
+    affiliation: University of Houston
   - family-names: Foster
     given-names: Ian T.
     affiliation: University of Chicago
   - family-names: Thakur
     given-names: Rajeev
     affiliation: Argonne National Laboratory
-year: 2026
 identifiers:
   - type: other
     value: "arXiv:2608.14375"
@@ -46,3 +48,34 @@ preferred-citation:
   authors:
     - family-names: Yang
       given-names: Chih-Hsuan
+      affiliation: Argonne National Laboratory
+    - family-names: Chowdhury
+      given-names: Anjir Ahmed
+      affiliation: University of Houston
+    - family-names: Yang
+      given-names: Cheng-Hau
+      affiliation: Argonne National Laboratory
+    - family-names: Zheng
+      given-names: Weijian
+      affiliation: Argonne National Laboratory
+    - family-names: Llorente
+      given-names: Fernando
+      affiliation: Brookhaven National Laboratory
+    - family-names: Ma
+      given-names: Xiaolong
+      affiliation: Argonne National Laboratory
+    - family-names: Li
+      given-names: Xinyang
+      affiliation: University of Houston
+    - family-names: Huerta
+      given-names: Eliu A.
+      affiliation: Argonne National Laboratory
+    - family-names: Yan
+      given-names: Feng
+      affiliation: University of Houston
+    - family-names: Foster
+      given-names: Ian T.
+      affiliation: University of Chicago
+    - family-names: Thakur
+      given-names: Rajeev
+      affiliation: Argonne National Laboratory
